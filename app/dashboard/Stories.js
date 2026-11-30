@@ -89,27 +89,43 @@ const stories = [
   },
 ];
 
+const REACTIONS_STORAGE_KEY = "portfolio-story-reactions";
+
 export default function Stories() {
   const [currentIndexes, setCurrentIndexes] = useState(stories.map(() => 0));
   const [reactions, setReactions] = useState({});
   const videoRefs = useRef([]);
 
-  // Fetch reactions from backend
+  // Keep reactions local to this browser because this portfolio is static.
   useEffect(() => {
-    async function fetchReactions() {
-      try {
-        const res = await fetch("/api/reactions");
-        const data = await res.json();
-        const reactionMap = {};
-        data.forEach((item) => {
-          reactionMap[item.image_id] = { love: item.love_count, like: item.like_count };
-        });
-        setReactions(reactionMap);
-      } catch (err) {
-        console.error(err);
-      }
+    let savedReactions;
+    try {
+      savedReactions = window.localStorage.getItem(REACTIONS_STORAGE_KEY);
+    } catch (error) {
+      console.error("Could not read saved story reactions:", error);
+      return;
     }
-    fetchReactions();
+
+    if (!savedReactions) return;
+
+    try {
+      const parsed = JSON.parse(savedReactions);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        const validReactions = Object.fromEntries(
+          Object.entries(parsed).filter(
+            ([, value]) =>
+              value &&
+              Number.isInteger(value.love) &&
+              value.love >= 0 &&
+              Number.isInteger(value.like) &&
+              value.like >= 0
+          )
+        );
+        setReactions(validReactions);
+      }
+    } catch (error) {
+      console.error("Could not parse saved story reactions:", error);
+    }
   }, []);
 
   // Auto slide every 3 seconds
@@ -150,23 +166,21 @@ export default function Stories() {
     );
   };
 
-  // Reaction click
-  const handleReact = async (image_id, type) => {
+  const handleReact = (image_id, type) => {
+    const current = reactions[image_id] || { love: 0, like: 0 };
+    const next = {
+      ...reactions,
+      [image_id]: {
+        ...current,
+        [type]: current[type] + 1,
+      },
+    };
+
+    setReactions(next);
     try {
-      const res = await fetch("/api/reactions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ image_id, type }),
-      });
-      if (res.ok) {
-        const updated = await res.json();
-        setReactions((prev) => ({
-          ...prev,
-          [image_id]: { love: updated.love_count, like: updated.like_count },
-        }));
-      }
-    } catch (err) {
-      console.error(err);
+      window.localStorage.setItem(REACTIONS_STORAGE_KEY, JSON.stringify(next));
+    } catch (error) {
+      console.error("Could not save story reactions:", error);
     }
   };
 

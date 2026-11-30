@@ -66,7 +66,7 @@ export default function Dashboard() {
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
           <div className="flex items-center gap-3">
             <Image
-              src="/logo.jpg"
+              src="/Keshab-KC-Logo.png"
               alt="Logo"
               width={40}
               height={40}

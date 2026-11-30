@@ -1,7 +1,7 @@
 // app/assets/assets.js
 
 export const assets = {
-  logo: '/logo.jpg',
+  logo: '/Keshab-KC-Logo.png',
   backgrounds: [
     '/pic1.jpg',
     '/pic2.jpg',

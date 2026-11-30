@@ -1,253 +1,366 @@
-import NavBar from "./components/NavBar";
-import AboutMe from "./components/AboutMe";
-import Project from "./components/Project";
-import Blocks from "./components/Blocks";
-import Stories from "./components/Stories";
-import Contact from "./components/ContactForm";
-import Footer from "./components/Footer";
+import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, FolderKanban, BookOpenText, BlocksIcon, FileText } from "lucide-react";
+import ThemeToggle from "./components/ThemeToggle";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Code2,
+  Download,
+  Star,
+} from "lucide-react";
+import { summaryStats, experience, education, projects, stories } from "./data/portfolio";
 
-const heroImages = ["/pic44.jpg", "/pic37.jpg", "/pic43.jpg", "/pic27.jpg"];
+const skillGroups = [
+  {
+    title: "Frontend",
+    items: ["Next.js", "React", "JavaScript", "Tailwind"],
+    desc: "Responsive interfaces with a clear, accessible hierarchy.",
+  },
+  {
+    title: "Backend",
+    items: ["Node.js", "REST APIs", "SQL", "Authentication"],
+    desc: "Practical service logic and dependable data flows.",
+  },
+  {
+    title: "Operations",
+    items: ["Training", "Process Design", "Team Support"],
+    desc: "Structured systems that improve quality and execution.",
+  },
+  {
+    title: "Development",
+    items: ["Git", "GitHub", "VS Code", "Problem Solving"],
+    desc: "Versioned, documented work with a product mindset.",
+  },
+];
 
 export default function Home() {
   return (
     <>
-      <div className="fixed top-0 left-0 z-50 w-full">
-        <NavBar />
-      </div>
+      <a
+        href="/Keshab_KC__CV.pdf"
+        target="_blank"
+        rel="noreferrer"
+        className="fixed-resume"
+      >
+        <Download size={16} aria-hidden="true" />
+        Download Resume
+      </a>
 
-      <main id="top">
-        <section className="relative min-h-[92vh] overflow-hidden px-6 pt-32 pb-14 sm:px-10">
-          <div className="absolute inset-0">
-            {heroImages.map((src, index) => (
-              <div
-                key={src}
-                className="hero-photo-layer"
-                style={{ animationDelay: `${index * 6}s` }}
-              >
-                <Image
-                  src={src}
-                  alt={`Hero background ${index + 1}`}
-                  fill
-                  priority={index === 0}
-                  sizes="100vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            ))}
-          </div>
-          <div className="absolute inset-0 bg-slate-950/55" />
-          <div className="hero-grid absolute inset-0 opacity-70" />
+      <Link href="/" className="fixed-logo" aria-label="Keshab KC home">
+        <Image
+          src="/Keshab-KC-Logo.png"
+          alt=""
+          width={64}
+          height={64}
+          priority
+        />
+      </Link>
 
-          <div className="relative mx-auto flex h-full w-full max-w-6xl items-center">
-            <div className="hero-glass w-full rounded-3xl p-6 sm:p-10">
-              <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-                <div className="space-y-6 text-white">
-                  <p className="inline-flex rounded-full border border-cyan-200/50 bg-cyan-300/15 px-4 py-1 text-sm font-medium text-cyan-100">
-                    Technical Leadership + Operations Excellence
-                  </p>
-                  <h1 className="hero-quote text-4xl font-black tracking-tight sm:text-6xl">
-                    &quot;Discipline turns vision into results,
-                    <br />
-                    and learning keeps that vision alive.&quot;
-                  </h1>
-                  <p className="max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-                    4+ years of experience in Technical Trainer and Operational
-                    Supervisor roles, currently working as a Training and
-                    Development Officer and serving as Director of V.K. Global
-                    Services.
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <a
-                      href="#Project"
-                      className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-200"
-                    >
-                      View Projects
-                    </a>
-                    <a
-                      href="#learn-more"
-                      className="rounded-full border border-white/50 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
-                    >
-                      Learn More
-                    </a>
-                    <a
-                      href="#contact"
-                      className="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
-                    >
-                      Contact Me
-                    </a>
-                  </div>
+      <main id="top" className="portfolio-page">
+        <section className="hero-section">
+          <div className="hero-inner">
+            <div className="hero-layout">
+              <div className="hero-copy">
+                <div className="hero-index-row">
+                  <span className="availability">Available for opportunities</span>
+                  <span className="hero-location">Lalitpur, Nepal / 2026</span>
                 </div>
-
-                <div className="hero-float rounded-2xl border border-white/25 bg-white/10 p-6 backdrop-blur-md">
-                  <div className="flex items-center gap-4">
-                    <Image
-                      src="/pic44.jpg"
-                      alt="Keshab portrait"
-                      width={84}
-                      height={84}
-                      className="h-20 w-20 rounded-2xl object-cover"
-                    />
-                    <div className="text-white">
-                      <p className="text-xs uppercase tracking-wider text-cyan-200">
-                        Profile Highlight
-                      </p>
-                      <p className="text-lg font-bold">Keshab KC</p>
-                      <p className="text-sm text-slate-200">
-                        Training and Development Officer
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 grid grid-cols-2 gap-3">
-                    <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-white">
-                      <p className="text-[11px] uppercase tracking-wider text-cyan-200">
-                        Experience
-                      </p>
-                      <p className="mt-1 text-sm font-semibold">4+ Years</p>
-                    </div>
-                    <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-white">
-                      <p className="text-[11px] uppercase tracking-wider text-cyan-200">
-                        Position
-                      </p>
-                      <p className="mt-1 text-sm font-semibold">Operational Supervisor</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 grid gap-3 text-sm text-white/95">
-                    <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-2">
-                      4+ years in technical training and operations supervision
-                    </div>
-                    <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-2">
-                      Director of V.K. Global Services
-                    </div>
-                    <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-2">
-                      Strong focus on team capability and process quality
-                    </div>
-                  </div>
-
-                  <div className="mt-5 rounded-xl border border-cyan-200/30 bg-cyan-300/10 px-3 py-3 text-sm text-cyan-100">
-                    &quot;Lead with clarity, train with intention, and deliver with
-                    consistency.&quot;
-                  </div>
+                <p className="hero-kicker">Technology professional · Trainer · Director</p>
+                <h1>
+                  <span>Keshab</span>
+                  <span className="hero-name-accent">KC.</span>
+                </h1>
+                <div className="hero-positioning">
+                  <p>
+                    I build useful digital experiences and stronger teams—combining
+                    software, operations, and practical leadership.
+                  </p>
+                </div>
+                <div className="hero-actions">
+                  <Link href="/projects" className="primary-btn">
+                    Explore my work
+                    <ArrowRight size={17} />
+                  </Link>
+                  <a
+                    href="/Keshab_KC__CV.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="secondary-btn"
+                  >
+                    <Download size={16} />
+                    Download CV
+                  </a>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
 
-        <section className="px-6 pb-20 sm:px-10">
-          <div className="mx-auto grid w-full max-w-6xl gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-3 sm:p-8">
-            {[
-              { title: "5+ Years", desc: "Operations and customer support leadership" },
-              { title: "20+ Projects", desc: "Web and workflow-oriented products built" },
-              { title: "Cross-functional", desc: "Engineering, documentation, and training" },
-            ].map((item) => (
-              <div key={item.title} className="rounded-2xl bg-slate-50 p-5">
-                <h2 className="text-2xl font-bold text-slate-900">{item.title}</h2>
-                <p className="mt-1 text-sm text-slate-600">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="learn-more" className="px-6 pb-20 sm:px-10">
-          <div className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-cyan-100 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-amber-100 blur-3xl" />
-
-            <div className="relative mb-8 text-center">
-              <p className="text-sm font-semibold uppercase tracking-wider text-cyan-700">
-                Dashboard Access
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-                Explore extended portfolio modules in one place.
-              </h2>
-              <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600 sm:text-base">
-                Open dedicated dashboard sections for deeper project details,
-                interactive stories, technical capabilities, and resume highlights.
-              </p>
-            </div>
-
-            <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  title: "Dashboard Projects",
-                  desc: "Detailed project cards and expanded descriptions.",
-                  href: "/dashboard#projects",
-                  icon: <FolderKanban size={18} />,
-                  accent: "from-cyan-500 to-blue-500",
-                },
-                {
-                  title: "Journey Stories",
-                  desc: "Story gallery and milestone highlights.",
-                  href: "/dashboard#stories",
-                  icon: <BookOpenText size={18} />,
-                  accent: "from-emerald-500 to-teal-500",
-                },
-                {
-                  title: "Technical Blocks",
-                  desc: "Core technical strengths and experience areas.",
-                  href: "/dashboard#blocks",
-                  icon: <BlocksIcon size={18} />,
-                  accent: "from-amber-500 to-orange-500",
-                },
-                {
-                  title: "Profile Section",
-                  desc: "Professional summary and career overview.",
-                  href: "/dashboard#resume",
-                  icon: <FileText size={18} />,
-                  accent: "from-violet-500 to-fuchsia-500",
-                },
-              ].map((item) => (
-                <a
-                  key={item.title}
-                  href={item.href}
-                  className="group rounded-2xl border border-slate-200 bg-slate-50 p-5 transition duration-300 hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg"
-                >
-                  <div className={`inline-flex items-center gap-2 rounded-full bg-gradient-to-r ${item.accent} px-3 py-1 text-xs font-semibold text-white`}>
-                    {item.icon}
-                    Section
+              <aside className="hero-visual" aria-label="Portrait and professional focus">
+                <div className="hero-portrait-frame">
+                  <div className="hero-portrait-label">Profile / 01</div>
+                  <Image
+                    src="/pic44.jpg"
+                    alt="Keshab KC"
+                    fill
+                    priority
+                    sizes="(max-width: 980px) 82vw, 420px"
+                  />
+                  <div className="hero-portrait-caption">
+                    <span>Focus</span>
+                    <strong>Development<br />&amp; delivery</strong>
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-900">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600">{item.desc}</p>
-                  <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 transition group-hover:gap-3">
-                    Open Section
-                    <ArrowUpRight size={16} />
-                  </div>
+                </div>
+              </aside>
+
+              <div className="hero-footer">
+                <div className="hero-roles">
+                  <span><b>01</b> Software</span>
+                  <span><b>02</b> Training</span>
+                  <span><b>03</b> Operations</span>
+                </div>
+                <a href="#about" className="scroll-cue">
+                  <span><ArrowDown size={16} /></span>
+                  Scroll
                 </a>
-              ))}
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="AboutMe">
-          <AboutMe />
+        <section className="stats-strip" aria-label="Professional highlights">
+          {summaryStats.map((stat) => (
+            <div key={stat.label} className="stat-card">
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
         </section>
 
-        <section id="Project">
-          <Project />
+        <section id="about" className="content-section">
+          <div className="section-heading">
+            <span className="eyebrow-dark">01 / Profile</span>
+            <h2>Practical thinking, technical range.</h2>
+          </div>
+
+          <div className="about-grid">
+            <div className="panel">
+              <p>
+                I bring together technical thinking and operational discipline to build useful
+                systems, improve team performance, and create better experiences.
+              </p>
+              <p>
+                My background includes technical training, operational supervision, web development,
+                and solution-oriented problem solving. I turn complex work into clear, actionable systems.
+              </p>
+              <p>
+                I continue to develop modern technical skills while applying a people-focused,
+                quality-driven approach to software and service delivery.
+              </p>
+            </div>
+
+            <div className="panel checklist-panel">
+              <h3>Working principles</h3>
+              <ul>
+                <li><Star size={15} /> Technical training and mentorship</li>
+                <li><Star size={15} /> Operational awareness</li>
+                <li><Star size={15} /> Modern web development</li>
+                <li><Star size={15} /> Clear documentation</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
-        <section id="Blocks">
-          <Blocks />
+        <section id="experience" className="content-section alt-section">
+          <div className="section-heading">
+            <span className="eyebrow-dark">02 / Experience</span>
+            <h2>Progress through responsibility.</h2>
+          </div>
+
+          <div className="timeline">
+            {experience.map((item) => (
+              <article key={item.role} className="timeline-item panel">
+                <div className="timeline-badge">
+                  <BriefcaseBusiness size={18} />
+                </div>
+                <div className="timeline-copy">
+                  <div className="timeline-topline">
+                    <h3>{item.role}</h3>
+                    <span>{item.period}</span>
+                  </div>
+                  <p className="company-name">{item.company}</p>
+                  <p>{item.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
 
-        <section id="stories">
-          <Stories />
+        <section id="skills" className="content-section">
+          <div className="section-heading">
+            <span className="eyebrow-dark">03 / Capabilities</span>
+            <h2>Technical strengths, applied.</h2>
+          </div>
+
+          <div className="skills-grid">
+            {skillGroups.map((group) => (
+              <article key={group.title} className="skill-card panel">
+                <div className="skill-icon"><Code2 size={18} /></div>
+                <h3>{group.title}</h3>
+                <p>{group.desc}</p>
+                <div className="skill-tags">
+                  {group.items.map((item) => <span key={item}>{item}</span>)}
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
 
-        <section id="contact">
-          <Contact />
+        <section id="projects" className="content-section alt-section">
+          <div className="section-heading">
+            <span className="eyebrow-dark">04 / Selected work</span>
+            <h2>Useful ideas, thoughtfully built.</h2>
+          </div>
+
+          <div className="project-grid">
+            {projects.map((project) => (
+              <article key={project.title} className="project-card panel">
+                <div className="project-head">
+                  <span>{project.type}</span>
+                  <ArrowUpRight size={16} />
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.summary}</p>
+                <div className="skill-tags">
+                  {project.stack.map((tag) => <span key={tag}>{tag}</span>)}
+                </div>
+                <Link href={`/projects/${project.slug}`} className="project-link">
+                  View project
+                  <ArrowRight size={15} />
+                </Link>
+              </article>
+            ))}
+          </div>
         </section>
 
-        <section id="footer">
-          <Footer />
+        <section id="education" className="content-section">
+          <div className="section-heading">
+            <span className="eyebrow-dark">05 / Education</span>
+            <h2>Academic foundation and continuous growth.</h2>
+          </div>
+
+          <div className="education-grid">
+            {education.map((item) => (
+              <article key={item.degree} className="education-card panel">
+                <span className="education-period">{item.period}</span>
+                <h3>{item.degree}</h3>
+                <p className="education-institution">{item.institution}</p>
+                <p>{item.summary}</p>
+                <div className="skill-tags">
+                  {item.highlights.slice(0, 4).map((highlight) => (
+                    <span key={highlight}>{highlight}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section alt-section">
+          <div className="section-heading">
+            <span className="eyebrow-dark">06 / Direction</span>
+            <h2>Where capability becomes impact.</h2>
+          </div>
+          <div className="direction-grid">
+            {[
+              ["Software Engineering", "Clear, maintainable digital experiences."],
+              ["Artificial Intelligence", "Practical data and AI fundamentals."],
+              ["Technical Training", "Helping people develop capability."],
+              ["Digital Operations", "Better workflows and service delivery."],
+            ].map(([title, text]) => (
+              <article key={title} className="direction-card panel">
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section">
+          <div className="section-heading">
+            <span className="eyebrow-dark">07 / Journal</span>
+            <h2>Notes on growth and work.</h2>
+          </div>
+
+          <div className="story-grid">
+            {stories.map((story) => (
+              <Link key={story.id} href={`/stories/${story.slug}`} className="story-card panel">
+                <Image
+                  src={story.image}
+                  alt={story.title}
+                  width={600}
+                  height={340}
+                  className="story-image"
+                />
+                <div className="story-body">
+                  <h3>{story.title}</h3>
+                  <p>{story.excerpt}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="content-section contact-section">
+          <div className="contact-box panel">
+            <div className="contact-copy">
+              <span className="eyebrow">Let’s connect</span>
+              <h2>Start a meaningful conversation.</h2>
+              <p>
+                Open to collaboration, professional opportunities, technical discussions,
+                and work where technology and people intersect.
+              </p>
+            </div>
+            <div className="contact-list">
+              <a href="mailto:keshab@vkglobalservices.com.np">Email Keshab</a>
+              <a href="https://wa.me/9779749844045" target="_blank" rel="noreferrer">Message on WhatsApp</a>
+              <a href="/Keshab_KC__CV.pdf" target="_blank" rel="noreferrer">Download CV</a>
+            </div>
+          </div>
+
+          <div className="social-row">
+            {[
+              ["GitHub", "https://github.com/kckeshab12"],
+              ["LinkedIn", "https://www.linkedin.com/in/keshab-kc-33a099259/"],
+              ["Facebook", "https://www.facebook.com/share/1S2Qcys13d/"],
+              ["Instagram", "https://www.instagram.com/kesabkc12/"],
+            ].map(([label, href]) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" className="social-pill">
+                {label}<ArrowUpRight size={14} />
+              </a>
+            ))}
+          </div>
         </section>
       </main>
+
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <div>
+            <p className="footer-name">Keshab KC</p>
+            <p>Technology, operations, and growth • {new Date().getFullYear()}</p>
+          </div>
+          <div className="footer-links">
+            <Link href="/">Home</Link>
+            <Link href="/about">About</Link>
+            <Link href="/experience">Experience</Link>
+            <Link href="/skills">Skills</Link>
+            <Link href="/education">Education</Link>
+            <Link href="/projects">Projects</Link>
+            <Link href="/contact">Contact</Link>
+          </div>
+        </div>
+      </footer>
+
+      <div className="theme-fab"><ThemeToggle /></div>
     </>
   );
 }

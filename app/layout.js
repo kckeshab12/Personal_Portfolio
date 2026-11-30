@@ -12,8 +12,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Portfolio-Keshab",
-  description: "Keshab Kc",
+  metadataBase: new URL("https://keshabkc.com"),
+  title: {
+    default: "Keshab KC | Technology Professional",
+    template: "%s | Keshab KC",
+  },
+  description:
+    "Portfolio of Keshab KC, a technology professional with experience in software development, technical training, operations, and leadership.",
+  keywords: ["Keshab KC", "Software Developer", "Technical Trainer", "IT Professional", "Nepal"],
+  openGraph: {
+    title: "Keshab KC | Technology Professional",
+    description: "Software development, technical training, operations, and leadership.",
+    type: "website",
+    images: ["/pic44.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Keshab KC | Technology Professional",
+    description: "Software development, technical training, operations, and leadership.",
+  },
 };
 
 export default function RootLayout({ children }) {

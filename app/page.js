@@ -1,13 +1,10 @@
-import Link from "next/link";
 import Image from "next/image";
-import ThemeToggle from "./components/ThemeToggle";
+import HeroShowcase from "./components/HeroShowcase";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BriefcaseBusiness,
   Code2,
-  Download,
   Star,
 } from "lucide-react";
 import { summaryStats, experience, education, projects, stories } from "./data/portfolio";
@@ -38,94 +35,8 @@ const skillGroups = [
 export default function Home() {
   return (
     <>
-      <a
-        href="/Keshab_KC__CV.pdf"
-        target="_blank"
-        rel="noreferrer"
-        className="fixed-resume"
-      >
-        <Download size={16} aria-hidden="true" />
-        Download Resume
-      </a>
-
-      <Link href="/" className="fixed-logo" aria-label="Keshab KC home">
-        <Image
-          src="/Keshab-KC-Logo.png"
-          alt=""
-          width={64}
-          height={64}
-          priority
-        />
-      </Link>
-
       <main id="top" className="portfolio-page">
-        <section className="hero-section">
-          <div className="hero-inner">
-            <div className="hero-layout">
-              <div className="hero-copy">
-                <div className="hero-index-row">
-                  <span className="availability">Available for opportunities</span>
-                  <span className="hero-location">Lalitpur, Nepal / 2026</span>
-                </div>
-                <p className="hero-kicker">Technology professional · Trainer · Director</p>
-                <h1>
-                  <span>Keshab</span>
-                  <span className="hero-name-accent">KC.</span>
-                </h1>
-                <div className="hero-positioning">
-                  <p>
-                    I build useful digital experiences and stronger teams—combining
-                    software, operations, and practical leadership.
-                  </p>
-                </div>
-                <div className="hero-actions">
-                  <Link href="/projects" className="primary-btn">
-                    Explore my work
-                    <ArrowRight size={17} />
-                  </Link>
-                  <a
-                    href="/Keshab_KC__CV.pdf"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="secondary-btn"
-                  >
-                    <Download size={16} />
-                    Download CV
-                  </a>
-                </div>
-              </div>
-
-              <aside className="hero-visual" aria-label="Portrait and professional focus">
-                <div className="hero-portrait-frame">
-                  <div className="hero-portrait-label">Profile / 01</div>
-                  <Image
-                    src="/pic44.jpg"
-                    alt="Keshab KC"
-                    fill
-                    priority
-                    sizes="(max-width: 980px) 82vw, 420px"
-                  />
-                  <div className="hero-portrait-caption">
-                    <span>Focus</span>
-                    <strong>Development<br />&amp; delivery</strong>
-                  </div>
-                </div>
-              </aside>
-
-              <div className="hero-footer">
-                <div className="hero-roles">
-                  <span><b>01</b> Software</span>
-                  <span><b>02</b> Training</span>
-                  <span><b>03</b> Operations</span>
-                </div>
-                <a href="#about" className="scroll-cue">
-                  <span><ArrowDown size={16} /></span>
-                  Scroll
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <HeroShowcase />
 
         <section className="stats-strip" aria-label="Professional highlights">
           {summaryStats.map((stat) => (
@@ -233,10 +144,10 @@ export default function Home() {
                 <div className="skill-tags">
                   {project.stack.map((tag) => <span key={tag}>{tag}</span>)}
                 </div>
-                <Link href={`/projects/${project.slug}`} className="project-link">
+                <a href={project.link} target="_blank" rel="noreferrer" className="project-link">
                   View project
                   <ArrowRight size={15} />
-                </Link>
+                </a>
               </article>
             ))}
           </div>
@@ -293,7 +204,7 @@ export default function Home() {
 
           <div className="story-grid">
             {stories.map((story) => (
-              <Link key={story.id} href={`/stories/${story.slug}`} className="story-card panel">
+              <article key={story.id} className="story-card panel">
                 <Image
                   src={story.image}
                   alt={story.title}
@@ -305,7 +216,7 @@ export default function Home() {
                   <h3>{story.title}</h3>
                   <p>{story.excerpt}</p>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </section>
@@ -349,18 +260,17 @@ export default function Home() {
             <p>Technology, operations, and growth • {new Date().getFullYear()}</p>
           </div>
           <div className="footer-links">
-            <Link href="/">Home</Link>
-            <Link href="/about">About</Link>
-            <Link href="/experience">Experience</Link>
-            <Link href="/skills">Skills</Link>
-            <Link href="/education">Education</Link>
-            <Link href="/projects">Projects</Link>
-            <Link href="/contact">Contact</Link>
+            <a href="#top">Home</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
           </div>
         </div>
       </footer>
 
-      <div className="theme-fab"><ThemeToggle /></div>
     </>
   );
 }
